@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Personal Stylist : Today's Look</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>AI Personal Stylist : Today's Look</h1>
+    <p class="subtitle">도시 · 무드 · 목적지를 입력하고 오늘의 데일리룩을 받아보세요</p>
+  </header>
+
+  <main class="container">
+    <section class="input-section" aria-labelledby="inputTitle">
+      <h2 id="inputTitle" class="visually-hidden">입력 폼</h2>
+      <form id="stylistForm" autocomplete="off">
+        <div class="fields">
+          <label class="field">
+            <span class="label">사는 도시 (City)</span>
+            <input id="cityInput" name="city" type="text" placeholder="예: Seoul" required />
+          </label>
+          <label class="field">
+            <span class="label">원하는 무드 (Mood)</span>
+            <input id="moodInput" name="mood" type="text" placeholder="예: 미니멀, 스트릿, 포멀" />
+            <div class="hashtag-row" aria-label="무드 예시 해시태그">
+              <button type="button" class="hashtag">#미니멀</button>
+              <button type="button" class="hashtag">#스트릿</button>
+              <button type="button" class="hashtag">#포멀</button>
+              <button type="button" class="hashtag">#캐주얼</button>
+              <button type="button" class="hashtag">#원마일웨어</button>
+            </div>
+          </label>
+          <label class="field">
+            <span class="label">오늘의 목적지 (Occasion)</span>
+            <input id="occasionInput" name="occasion" type="text" placeholder="예: 출근, 데이트, 프레젠테이션" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="submitBtn" type="submit" class="primary">스타일 추천 받기</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" class="visually-hidden">결과</h2>
+
+      <section class="weather-section card" aria-labelledby="weatherTitle">
+        <h3 id="weatherTitle">오늘의 날씨</h3>
+        <div id="weatherContent" class="weather-content">
+          <p class="muted">도시를 입력하고 추천을 요청하면 날씨를 표시합니다.</p>
+        </div>
+      </section>
+
+      <section class="looks-section card" aria-labelledby="looksTitle">
+        <div class="looks-header">
+          <h3 id="looksTitle">데일리룩 추천</h3>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+            <div id="looksHint" class="muted small">Google 이미지 검색 기반 추천입니다.</div>
+            <button type="button" class="more-btn" aria-label="더보기(데모)">더보기</button>
+          </div>
+        </div>
+        <div id="looksGrid" class="looks-grid" role="list" aria-label="추천 데일리룩 6개">
+          <!-- 6개 카드가 여기에 렌더링됩니다. -->
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© 2025 My Personal Stylist. Powered by OpenWeatherMap & Gemini.</small>
+  </footer>
+
+  <template id="lookCardTemplate">
+    <article class="look-card" role="listitem">
+      <div class="img-wrap">
+        <img alt="AI 추천 데일리룩" loading="lazy" />
+      </div>
+      <div class="look-meta">
+        <p class="caption"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
